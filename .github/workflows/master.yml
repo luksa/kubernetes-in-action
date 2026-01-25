@@ -28,9 +28,9 @@ jobs:
 
     - name: Tag Docker image
       run: |
-        docker tag clo835-week3:latest \
-        225180847770.dkr.ecr.us-east-1.amazonaws.com/clo835-week3:latest
+        docker tag clo835-week3
+        225180847770.dkr.ecr.us-east-1.amazonaws.com/clo835-week3
 
     - name: Push Docker image
       run: |
-        docker push 225180847770.dkr.ecr.us-east-1.amazonaws.com/clo835-week3:latest
+        docker push 225180847770.dkr.ecr.us-east-1.amazonaws.com/clo835-week3
