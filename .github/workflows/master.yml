@@ -19,18 +19,16 @@ jobs:
         aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
         aws-session-token: ${{ secrets.AWS_SESSION_TOKEN }}
         aws-region: us-east-1
-
+        
     - name: Login to Amazon ECR
-      uses: aws-actions/amazon-ecr-login@v2
+      id: login-ecr
+      uses: aws-actions/amazon-ecr-login@v1
 
-    - name: Build Docker image
-      run: docker build -t clo835-week3:latest .
-
-    - name: Tag Docker image
+    - name: Build, tag, and push image to Amazon ECR
+      env:
+        ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+        ECR_REPOSITORY: docker_nodejs_demo
+        IMAGE_TAG: nodejs_demo_image
       run: |
-        docker tag clo835-week3
-        225180847770.dkr.ecr.us-east-1.amazonaws.com/clo835-week3
-
-    - name: Push Docker image
-      run: |
-        docker push 225180847770.dkr.ecr.us-east-1.amazonaws.com/clo835-week3
+        docker build -t $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG .
+        docker push $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG
